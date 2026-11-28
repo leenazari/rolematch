@@ -9,9 +9,8 @@ export function pitchEmailEnabled() {
   return process.env.PITCH_REPORT_EMAIL_ENABLED === "true" && !!process.env.RESEND_API_KEY;
 }
 function pitchEmailMessage(companyName: string) {
-  const company = companyName.replace(/[\r\n]/g, " ").slice(0, 160);
-  return { subject: `Pitch Perfect report: ${company}`,
-    text: `A Pitch Perfect report for ${company} is ready. The PDF is attached.\n\nPitch Perfect` };
+  const subject = companyName.replace(/\s+/g, " ").trim().slice(0, 160).trimEnd() || "Pitch report";
+  return { subject, text: "PDF attached." };
 }
 async function enqueue(reportId: string, email: string) {
   const db = pitchStorageClient();
