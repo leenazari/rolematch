@@ -25,6 +25,8 @@ test('only the configured owner gets one PDF, without CC or BCC, even with a leg
  assert.equal(sent.length,1);
  const body=JSON.parse(sent[0].body);assert.deepEqual(body.to,['owner@example.invalid']);
  assert.ok(!Object.hasOwn(body,'cc') && !Object.hasOwn(body,'bcc'));
+ assert.equal(body.subject,'Archived demo');assert.equal(body.text,'PDF attached.');
+ assert.equal(body.attachments[0].filename,'PitchPerfect_Archived_demo.pdf');
  assert.equal(body.attachments.length,1);assert.equal(Buffer.from(body.attachments[0].content,'base64').toString(),'%PDF-full-report');
  assert.equal(sent[0].headers['Idempotency-Key'],'pitch-perfect/'+id+'/owner');
  assert.deepEqual([...s.db.rows('pitch_email_outbox').values()].map(r=>r.recipient_role),['owner']);
